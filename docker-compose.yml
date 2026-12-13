@@ -1,0 +1,17 @@
+services:
+  broker:
+    build: .
+    image: job-broker:dev
+    ports:
+      - "127.0.0.1:8080:8080"        # localhost only: the API has no auth
+    environment:
+      BROKER_IDLE_MINUTES: "5"
+      BROKER_POLICY: "fair"
+      BROKER_USE_SPOT: "true"
+    volumes:
+      - broker-data:/data
+    restart: unless-stopped
+    read_only: true                  # nothing but /data is writable
+    tmpfs: [/tmp]
+volumes:
+  broker-data:
