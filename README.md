@@ -1,4 +1,4 @@
-# Job Broker (Northwind Labs take-home)
+# Job Broker
 
 A simulated shared-GPU job broker: accepts jobs, places them on nodes, starts and stops
 nodes to control cost, reports cost per team, survives restarts, and replays a week of
